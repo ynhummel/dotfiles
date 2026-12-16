@@ -13,9 +13,14 @@
       url = "github:helix-editor/helix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    herdr = {
+      url = "github:herdrdev/herdr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, helix, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, helix, herdr, ... }@inputs: {
     
     # NixOS Machine
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {

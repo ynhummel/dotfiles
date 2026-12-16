@@ -18,6 +18,7 @@ in {
     ../../modules/user.nix
     ../../modules/foot.nix
     ../../modules/helix.nix
+    ../../modules/herdr.nix
     ../../modules/neovim.nix
     ../../modules/alacritty.nix
   ];
@@ -56,10 +57,12 @@ in {
     lazydocker
     freelens-bin
     velero
+    glab
 
+    mongosh
     grpcurl
     jq
-    yq
+    yq-go
   ];
 
   home.file = {

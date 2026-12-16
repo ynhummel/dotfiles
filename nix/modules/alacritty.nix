@@ -8,7 +8,7 @@
           y = 0;
         };
         decorations = "buttonless";
-        opacity = 0.95;
+        opacity = 1;
       };
 
       font = {

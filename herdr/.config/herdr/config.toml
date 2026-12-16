@@ -1,0 +1,85 @@
+onboarding = false
+
+[ui]
+status_indicators = "dots"
+# tmux: set -g mouse on (já é o padrão do herdr)
+mouse_capture = true
+
+[ui.toast]
+delivery = "herdr"
+
+[ui.sound]
+enabled = true
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+# tmux: history-limit 10000 -> o herdr limita por bytes (padrão 10MB, bem mais que 10k linhas)
+# [advanced]
+# scrollback_limit_bytes = 10000000
+
+# ============================================================================
+# Keybinds — reproduzindo o tmux.conf
+#   Equivalências: window do tmux = tab do herdr, session = workspace.
+#   Os padrões do herdr foram mantidos; os atalhos do tmux foram somados a eles.
+# ============================================================================
+[keys]
+# tmux: unbind C-b / set -g prefix C-a
+prefix = "ctrl+a"
+
+# tmux: bind r source-file ... (prefix+r no herdr é resize_mode; trocamos)
+reload_config = ["prefix+r", "prefix+shift+r"]
+resize_mode = "prefix+shift+e"
+
+# tmux: bind -r C-h/j/k/l select-pane (+ setas e hjkl padrão do herdr)
+focus_pane_left  = ["prefix+h", "prefix+ctrl+h", "prefix+left"]
+focus_pane_down  = ["prefix+j", "prefix+ctrl+j", "prefix+down"]
+focus_pane_up    = ["prefix+k", "prefix+ctrl+k", "prefix+up"]
+focus_pane_right = ["prefix+l", "prefix+ctrl+l", "prefix+right"]
+
+# tmux: bind -n C-\ select-pane -l   /   prefix+; (padrão do tmux)
+last_pane = ["ctrl+backslash", "prefix+semicolon"]
+
+# tmux: next-window / previous-window (base-index 1 -> prefix+1..9 já é 1-based)
+next_tab     = "prefix+n"
+previous_tab = "prefix+p"
+switch_tab   = "prefix+1..9"
+new_tab      = "prefix+c"
+
+# Padrões do tmux que você usava sem ter configurado
+split_vertical   = ["prefix+v", "prefix+percent"]     # tmux: prefix+%
+split_horizontal = ["prefix+minus", "prefix+quote"]   # tmux: prefix+"
+rename_tab       = ["prefix+shift+t", "prefix+comma"] # tmux: prefix+,
+close_tab        = ["prefix+shift+x", "prefix+ampersand"] # tmux: prefix+&
+rename_workspace = ["prefix+shift+w", "prefix+$"] # tmux: prefix+$
+detach           = ["prefix+q", "prefix+d"]           # tmux: prefix+d
+close_pane       = "prefix+x"
+zoom             = "prefix+z"
+copy_mode        = "prefix+["                         # vi: v seleciona, y copia
+
+# tmux: vim-tmux-navigator (bind -n C-h/j/k/l com is_vim)
+# Se o processo em foco for vim/nvim, repassa a tecla; senão troca de pane.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "\"$HOME/.config/herdr/scripts/vim-navigate.sh\" left"
+description = "vim-aware: pane à esquerda"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "\"$HOME/.config/herdr/scripts/vim-navigate.sh\" down"
+description = "vim-aware: pane abaixo"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "\"$HOME/.config/herdr/scripts/vim-navigate.sh\" up"
+description = "vim-aware: pane acima"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "\"$HOME/.config/herdr/scripts/vim-navigate.sh\" right"
+description = "vim-aware: pane à direita"
