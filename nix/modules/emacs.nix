@@ -12,7 +12,8 @@
     # Generates a desktop entry to launch 'emacsclient' from your app launcher
     client.enable = true;
     # Automatically starts the daemon when you log into your graphical session
-    startWithUserSession = "graphical"; 
+    startWithUserSession = "graphical";
+    defaultEditor = true;
   };
 
   home.packages = with pkgs; [

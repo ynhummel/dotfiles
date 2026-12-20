@@ -104,18 +104,25 @@ input {
 
 // Outputs
 
-output "DP-1" {
-    mode "2560x1440@143.912"
+output "eDP-1" {
+    mode "1920x1080@60.049"
     scale 1
     transform "normal"
-    position x=0 y=432
+    position x=640 y=1440
 }
 
-output "DP-3" {
+output "DP-1" {
     mode "2560x2880@59.982"
     scale 1.25
     transform "normal"
-    position x=2056 y=0
+    position x=2560 y=0
+}
+
+output "DP-3" {
+    mode "2560x1440@143.912"
+    scale 1.00
+    transform "normal"
+    position x=0 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -292,6 +299,12 @@ spawn-at-startup "waybar"
 spawn-at-startup "sh" "-c" "nohup swaybg -i \"$WALLPAPER\" -m fill"
 spawn-sh-at-startup "if [ \"$FRETE\" = \"true\" ]; then dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=GNOME; fi"
 // spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=GNOME"
+spawn-at-startup "mako"
+spawn-at-startup "nm-applet" "--indicator"
+spawn-at-startup "swayidle" "-w" \
+    "timeout" "600" "swaylock -f -c 000000" \
+    "timeout" "660" "niri msg action power-off-monitors" \
+    "before-sleep" "swaylock -f -c 000000"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

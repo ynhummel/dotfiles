@@ -15,9 +15,10 @@ in {
     ../../modules/git.nix
     ../../modules/lsp.nix
     ../../modules/x11.nix
+    ../../modules/wayland.nix
     ../../modules/user.nix
     ../../modules/foot.nix
-    ../../modules/helix.nix
+    ../../modules/emacs.nix
     ../../modules/herdr.nix
     ../../modules/neovim.nix
     ../../modules/alacritty.nix
@@ -73,8 +74,6 @@ in {
     FLAKE_PATH = "/home/yurihummel/dotfiles/nix#frete";
     WALLPAPER = "/home/yurihummel/Pictures/Wallpapers/chillhop.com-cosy_retreat.png";
     DEFAULT_BROWSER = "google-chrome";
-    EDITOR = pkgs.lib.mkForce "hx";
-    VISUAL = pkgs.lib.mkForce "hx";
   };
 
   programs.home-manager.enable = true;

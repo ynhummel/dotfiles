@@ -12,6 +12,7 @@
     mako                  # Notification system
     fuzzel                # App launcher
     brightnessctl         # Manage brightness
+    swayidle
     
     # Does not work in non-NixOS systems
     # swaylock-effects      # LockScreen
